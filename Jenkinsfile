@@ -1,39 +1,26 @@
-pipeline {
+ pipeline {
     agent any
 
     stages {
-        stage("Build"){
-            steps{
+        stage('Build') {
+            steps {
                 sh """
-                    docker build -t jenkins-react-pipeline . 
+                    docker build -t jenkins-react-pipeline .
                 """
-            }
-        }
-
-
-        stage("Deploy"){
-            steps{
-                sh"""
-                
-                 docker stop reactjs-cont || true 
-                docker rm reactjs-cont || true 
-                
-                docker run -dp 3000:80 \
-                    --name reactjs-cont \
-                    jenkins-react-pipeline
-                """
-
             }
         }
     
-        stage("Add Domain name "){
-            steps{
+        stage('Deploy') {
+            steps {
                 sh """
-                echo "Runing shellscript to add the domain name for the service " 
-                
+                    docker stop reactjs-cont || true 
+                    docker rm reactjs-cont || true 
+
+                    docker run -dp 3000:3000 \
+                        --name reactjs-cont \
+                        jenkins-react-pipeline
                 """
             }
         }
-        
     }
 }
